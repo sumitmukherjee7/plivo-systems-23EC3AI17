@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Transport Project Summary</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --bg-color: #0F172A;
+            --card-bg: #1E293B;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--card-bg);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            color: #38BDF8;
+            margin-top: 2rem;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0F172A;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            border: 1px solid #334155;
+        }
+        .metric-val {
+            font-weight: bold;
+            color: #10B981;
+            font-size: 1.25rem;
+        }
+        code {
+            background: #0F172A;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #F472B6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Real-Time Transport Project Summary</h1>
+        
+        <div class="card">
+            <h2>Project Overview</h2>
+            <p>This project implements a custom UDP-based reliable transport protocol optimized for real-time media delivery across a high-latency, lossy, and jittery relay network. The goal is to achieve minimal playout delay while keeping the deadline miss rate below 1% and the bandwidth overhead below 2.0x.</p>
+        </div>
+
+        <div class="card">
+            <h2>Optimal Delays Discovered</h2>
+            <p>Extensive tuning runs determined the optimal <code>delay_ms</code> for the two network profiles:</p>
+            <div class="metric">
+                <span>Profile A (Mild Jitter, 1% Loss)</span>
+                <span class="metric-val">45 ms</span>
+            </div>
+            <div class="metric">
+                <span>Profile B (High Jitter, 5% Loss)</span>
+                <span class="metric-val">80 ms</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Implementation Details</h2>
+            <p>The solution relies on a <strong>Dual Overlapping Forward Error Correction (FEC)</strong> scheme combined with gap-based NACK retransmissions.</p>
+            <ul>
+                <li><strong>FEC K=2 (Regular):</strong> XOR parity computed over disjoint pairs <code>(0,1), (2,3)...</code></li>
+                <li><strong>FEC K=2 (Shifted):</strong> XOR parity computed over overlapping pairs <code>(1,2), (3,4)...</code></li>
+            </ul>
+            <p>By covering each frame with two independent parity groups, the system can reliably recover from burst losses that would defeat a standard K=2 approach. To stay under the 2.0x bandwidth budget, the shifted parity stream is dynamically capped.</p>
+        </div>
+    </div>
+</body>
+</html>
